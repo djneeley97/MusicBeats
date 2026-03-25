@@ -6,8 +6,17 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		7F775E802F68D7A900193AEE /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7F775E7F2F68D7A800193AEE /* GoogleService-Info.plist */; };
+		7F775E832F68D91C00193AEE /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 7F775E822F68D91C00193AEE /* FirebaseAuth */; };
+		7F775E852F68D91C00193AEE /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7F775E842F68D91C00193AEE /* FirebaseCore */; };
+		7F775E872F68D91C00193AEE /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 7F775E862F68D91C00193AEE /* FirebaseFirestore */; };
+		7F775E892F68D91C00193AEE /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 7F775E882F68D91C00193AEE /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		7F775E6C2F68D76A00193AEE /* MusicBeats.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MusicBeats.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7F775E7F2F68D7A800193AEE /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -23,6 +32,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7F775E852F68D91C00193AEE /* FirebaseCore in Frameworks */,
+				7F775E892F68D91C00193AEE /* FirebaseStorage in Frameworks */,
+				7F775E832F68D91C00193AEE /* FirebaseAuth in Frameworks */,
+				7F775E872F68D91C00193AEE /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -34,6 +47,7 @@
 			children = (
 				7F775E6E2F68D76A00193AEE /* MusicBeats */,
 				7F775E6D2F68D76A00193AEE /* Products */,
+				7F775E7F2F68D7A800193AEE /* GoogleService-Info.plist */,
 			);
 			sourceTree = "<group>";
 		};
@@ -65,6 +79,10 @@
 			);
 			name = MusicBeats;
 			packageProductDependencies = (
+				7F775E822F68D91C00193AEE /* FirebaseAuth */,
+				7F775E842F68D91C00193AEE /* FirebaseCore */,
+				7F775E862F68D91C00193AEE /* FirebaseFirestore */,
+				7F775E882F68D91C00193AEE /* FirebaseStorage */,
 			);
 			productName = MusicBeats;
 			productReference = 7F775E6C2F68D76A00193AEE /* MusicBeats.app */;
@@ -94,6 +112,9 @@
 			);
 			mainGroup = 7F775E632F68D76A00193AEE;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7F775E812F68D91C00193AEE /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 7F775E6D2F68D76A00193AEE /* Products */;
 			projectDirPath = "";
@@ -109,6 +130,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7F775E802F68D7A900193AEE /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -328,6 +350,40 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7F775E812F68D91C00193AEE /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7F775E822F68D91C00193AEE /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7F775E812F68D91C00193AEE /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		7F775E842F68D91C00193AEE /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7F775E812F68D91C00193AEE /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		7F775E862F68D91C00193AEE /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7F775E812F68D91C00193AEE /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		7F775E882F68D91C00193AEE /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7F775E812F68D91C00193AEE /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 7F775E642F68D76A00193AEE /* Project object */;
 }
