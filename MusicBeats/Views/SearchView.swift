@@ -62,7 +62,11 @@ struct SearchView: View {
                         }
                         .padding()
                     }
-                } else {
+                } // if search
+                else if selectedTab == "home" {
+                   HomePage()
+                } // if home
+                else {
                     // Placeholder for other tabs
                     Spacer()
                     Text(selectedTab.capitalized)

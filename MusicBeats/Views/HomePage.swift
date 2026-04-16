@@ -34,93 +34,92 @@ struct HomePage: View {
     ]
     
     var body: some View {
-        NavigationView {
-            ZStack(alignment: .bottom) {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 24) {
-                        SectionView(title: "Trending in Hip-Hop", items: hipHop)
-                        SectionView(title: "Trending in Trap", items: trap)
-                        SectionView(title: "Trending in R&B", items: rnb)
-                        SectionView(title: "Favorites", items: favorites)
-                        SectionView(title: "Listening History", items: history)
-                    } 
-                    .padding()
-                    // Add enough padding so content isn't hidden behind the tab bar
-                    .padding(.bottom, 88)
+            NavigationView {
+                ZStack(alignment: .bottom) {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 24) {
+                            SectionView(title: "Trending in Hip-Hop", items: hipHop)
+                            SectionView(title: "Trending in Trap", items: trap)
+                            SectionView(title: "Trending in R&B", items: rnb)
+                            SectionView(title: "Favorites", items: favorites)
+                            SectionView(title: "Listening History", items: history)
+                        } 
+                        .padding()
+                        // Add enough padding so content isn't hidden behind the tab bar
+                        .padding(.bottom, 88)
+                    }
+                    .background(Color.black.ignoresSafeArea())
+                    
                 }
-                .background(Color.black.ignoresSafeArea())
-                            
             }
         }
     }
-}
-
-
-struct SectionView: View {
-    var title: String
-    var items: [(String, String, String)]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            
-            Text(title)
-                .font(.title3.bold())
-                .foregroundColor(.white)
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 16) {
-                    ForEach(items, id: \.1) { item in
-                        SectionItemCard(
-                            imageName: item.0,
-                            title: item.1,
-                            subtitle: item.2
-                        )
+    
+    
+    struct SectionView: View {
+        var title: String
+        var items: [(String, String, String)]
+        
+        var body: some View {
+            VStack(alignment: .leading, spacing: 12) {
+                
+                Text(title)
+                    .font(.title3.bold())
+                    .foregroundColor(.white)
+                
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 16) {
+                        ForEach(items, id: \.1) { item in
+                            SectionItemCard(
+                                imageName: item.0,
+                                title: item.1,
+                                subtitle: item.2
+                            )
+                        }
                     }
                 }
             }
         }
     }
-}
-
-private struct SectionItemCard: View {
-    let imageName: String
-    let title: String
-    let subtitle: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            // Artwork placeholder; if you have assets matching imageName, this will use them.
-            ZStack {
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color.purple)
-                Image(imageName)
-                    .resizable()
-                    .scaledToFill()
-                    .clipped()
-                    .opacity(0.9)
-            }
-            .frame(width: 140, height: 140)
-            .overlay(
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(Color.purple)
+    
+    private struct SectionItemCard: View {
+        let imageName: String
+        let title: String
+        let subtitle: String
+        
+        var body: some View {
+            VStack(alignment: .leading, spacing: 8) {
+                // Artwork placeholder; if you have assets matching imageName, this will use them.
+                ZStack {
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(Color.purple)
+                    Image(imageName)
+                        .resizable()
+                        .scaledToFill()
+                        .clipped()
+                        .opacity(0.9)
+                }
+                .frame(width: 140, height: 140)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(Color.purple)
                     
-            )
-
-            Text(title)
-                .foregroundColor(.white)
-                .font(.headline)
-                .lineLimit(1)
-
-            Text(subtitle)
-                .foregroundColor(.gray)
-                .font(.subheadline)
-                .lineLimit(1)
+                )
+                
+                Text(title)
+                    .foregroundColor(.white)
+                    .font(.headline)
+                    .lineLimit(1)
+                
+                Text(subtitle)
+                    .foregroundColor(.gray)
+                    .font(.subheadline)
+                    .lineLimit(1)
+            }
+            .frame(width: 140)
         }
-        .frame(width: 140)
     }
-}
-#Preview {
-    HomePage()
-        .preferredColorScheme(.dark)
-}
-
+    #Preview {
+        HomePage()
+            .preferredColorScheme(.dark)
+    }

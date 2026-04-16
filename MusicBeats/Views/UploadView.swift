@@ -61,9 +61,10 @@ struct UploadView: View {
                             }
                             .frame(maxWidth: 35)
                             .padding(.horizontal)
+                            .padding(7)
                             .background(Color.purple)
                             .foregroundColor(.white)
-                            .cornerRadius(10)
+                            .cornerRadius(5)
                         }
                         
                         WrapView(items: tags) { tag in
@@ -139,20 +140,24 @@ struct UploadView: View {
     }
 }
 
+
 // MARK: - Wrap View for Tags
-struct WrapView<Data: RandomAccessCollection, Content: View>: View where Data.Element: Hashable {
+struct WrapView<Data: RandomAccessCollection, Content: View>: View where Data.Element: Hashable, Data.Index == Int {
     let items: Data
     let content: (Data.Element) -> Content
-    
+
+    // 3 flexible columns to ensure wrapping after 3 items per row
+    private let columns: [GridItem] = Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .top), count: 3)
+
     init(items: Data, @ViewBuilder content: @escaping (Data.Element) -> Content) {
         self.items = items
         self.content = content
     }
-    
+
     var body: some View {
-        VStack(alignment: .leading) {
-            ForEach(Array(items), id: \.self) { item in
-                content(item)
+        LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
+            ForEach(0..<items.count, id: \ .self) { index in
+                content(items[index])
             }
         }
     }
