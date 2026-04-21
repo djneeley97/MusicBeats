@@ -49,6 +49,7 @@ struct CustomTabBar: View {
             } // zstack
             .sheet(isPresented: $showUpload) {
                 UploadView()
+                    .preferredColorScheme(.dark)
             }
 //        }
     }

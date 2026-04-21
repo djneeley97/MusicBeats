@@ -31,6 +31,7 @@ struct UploadView: View {
                                     .fill(Color.purple.opacity(0.9))
                                     .frame(width: 150, height: 150)
                                 Text("Upload Artwork")
+                                    .bold()
                                     .foregroundColor(.white)
                             }
                         }
@@ -59,6 +60,7 @@ struct UploadView: View {
                                 tags.append(newTag)
                                 newTag = ""
                             }
+                            .bold()
                             .frame(maxWidth: 35)
                             .padding(.horizontal)
                             .padding(7)
@@ -90,6 +92,7 @@ struct UploadView: View {
                             Image(systemName: "music.note")
                             Text(audioURL == nil ? "Upload Audio File" : "Audio Selected")
                         }
+                        .bold()
                         .padding()
                         .frame(maxWidth: .infinity)
                         .background(Color.red.opacity(0.7))
@@ -112,7 +115,8 @@ struct UploadView: View {
                 }
                 .padding(.top)
             }
-            .navigationTitle("Upload Song")
+            .navigationTitle("Upload Audio to Music Beats")
+            .navigationBarTitleDisplayMode(.inline)
         }
         .sheet(isPresented: $showImagePicker) {
             ImagePicker(image: $artworkImage)

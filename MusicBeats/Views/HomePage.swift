@@ -48,8 +48,9 @@ struct HomePage: View {
                         // Add enough padding so content isn't hidden behind the tab bar
                         .padding(.bottom, 88)
                     }
+                    .navigationTitle("Welcome to Music Beats")
+                    .navigationBarTitleDisplayMode(.inline)
                     .background(Color.black.ignoresSafeArea())
-                    
                 }
             }
         }

@@ -66,13 +66,11 @@ struct SearchView: View {
                 else if selectedTab == "home" {
                    HomePage()
                 } // if home
-                else {
-                    // Placeholder for other tabs
-                    Spacer()
-                    Text(selectedTab.capitalized)
-                        .foregroundColor(.white)
-                        .font(.largeTitle)
-                    Spacer()
+                else if selectedTab == "favorites" {
+                    FavoritesView()
+                }
+                else if selectedTab == "profile" {
+                        ProfileView()
                 }
                 
                 Spacer(minLength: 70) // Space for tab bar

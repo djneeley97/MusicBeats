@@ -16,7 +16,7 @@ struct FirebaseLoginView: View {
             ZStack {
                 
  
-                Backgrounds.gradient1.ignoresSafeArea()
+                //Backgrounds.gradient1.ignoresSafeArea()
  
                 VStack {
  
@@ -24,6 +24,7 @@ struct FirebaseLoginView: View {
                     VStack {
                         Image(systemName: "person.circle.fill")
                             .resizable()
+                            .foregroundStyle(.gray)
                             .frame(width: 60, height: 60)
  
  
@@ -53,7 +54,7 @@ struct FirebaseLoginView: View {
                                 .textFieldStyle(.plain)
                                 .keyboardType(.emailAddress)
                                 .padding()
-                                .background(.white.opacity(0.8))
+                                .background(.gray.opacity(0.8))
                                 .cornerRadius(10)
  
                         }
@@ -69,7 +70,7 @@ struct FirebaseLoginView: View {
                                 .textFieldStyle(.plain)
                                 .textInputAutocapitalization(.never)
                                 .padding()
-                                .background(.white.opacity(0.8))
+                                .background(.gray.opacity(0.8))
                                 .cornerRadius(10)
  
                         }
@@ -83,7 +84,7 @@ struct FirebaseLoginView: View {
                             .foregroundStyle(.white)
                             .frame(maxWidth:.infinity)
                             .padding()
-                            .background(Color(hex:"#FE7743"))
+                            .background(Color.purple)
                             .cornerRadius(10)
                             .padding(.horizontal, 80)
                     }
@@ -101,10 +102,11 @@ struct FirebaseLoginView: View {
                         
                         Button(action: { showSignup = true }) {
                             Text("Sign up")
+                                .foregroundStyle(.white)
                                 .padding()
                                 .padding(.horizontal, 50)
                                 .buttonStyle(.plain)
-                                .background(.white.opacity(0.8))
+                                .background(.purple)
                                 .cornerRadius(10)
                         }
                     }
@@ -134,6 +136,7 @@ struct FirebaseLoginView: View {
  
 #Preview {
     FirebaseLoginView()
+        .preferredColorScheme(.dark)
 }
  
  

@@ -45,6 +45,8 @@ struct FavoritesView: View {
                     }
                     .padding()
                 }
+                .navigationTitle("Favorited Tracks")
+                .navigationBarTitleDisplayMode(.inline)
             }
         }
     }
@@ -81,7 +83,7 @@ private struct BeatRow: View {
                     .font(.title2)
             }
 
-            // Play button placeholder to mirror BeatCard style
+            // Play button
             Image(systemName: "play.circle.fill")
                 .foregroundColor(.purple)
                 .font(.title2)
