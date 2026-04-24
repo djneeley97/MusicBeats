@@ -119,6 +119,7 @@ struct FirebaseLoginView: View {
             }
             .navigationDestination(isPresented: $showSignup) {
                 FirebaseSignupView()
+                    .preferredColorScheme(.dark)
             }
         }
     } // body end

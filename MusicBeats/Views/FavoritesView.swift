@@ -15,40 +15,42 @@ struct FavoritesView: View {
     ]
 
     var body: some View {
-        ZStack {
-            Color.black.ignoresSafeArea()
-
-            if favorites.isEmpty {
-                VStack(spacing: 12) {
-                    Image(systemName: "heart")
-                        .font(.system(size: 42))
-                        .foregroundColor(.gray)
-                    Text("No favorites yet")
-                        .foregroundColor(.gray)
-                        .font(.headline)
-                }
-            } else {
-                ScrollView {
-                    LazyVStack(spacing: 12) {
-                        ForEach(favorites) { beat in
-                            BeatRow(beat: beat) { toggledBeat in
-                                // if heart is unfavorited, remove from list
-                                if let idx = favorites.firstIndex(of: toggledBeat) {
-                                    if favorites[idx].isFavorite == false {
-                                        favorites.remove(at: idx)
-                                    } else {
-                                        favorites[idx] = toggledBeat
+        NavigationView{
+            ZStack {
+                Color.black.ignoresSafeArea()
+                
+                if favorites.isEmpty {
+                    VStack(spacing: 12) {
+                        Image(systemName: "heart")
+                            .font(.system(size: 42))
+                            .foregroundColor(.gray)
+                        Text("No favorites yet")
+                            .foregroundColor(.gray)
+                            .font(.headline)
+                    }
+                } else {
+                    ScrollView {
+                        LazyVStack(spacing: 5) {
+                            ForEach(favorites) { beat in
+                                BeatRow(beat: beat) { toggledBeat in
+                                    // if heart is unfavorited, remove from list
+                                    if let idx = favorites.firstIndex(of: toggledBeat) {
+                                        if favorites[idx].isFavorite == false {
+                                            favorites.remove(at: idx)
+                                        } else {
+                                            favorites[idx] = toggledBeat
+                                        }
                                     }
                                 }
                             }
                         }
+                        .padding()
                     }
-                    .padding()
                 }
-                .navigationTitle("Favorited Tracks")
-                .navigationBarTitleDisplayMode(.inline)
             }
         }
+        .navigationTitle("Favorited Tracks")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

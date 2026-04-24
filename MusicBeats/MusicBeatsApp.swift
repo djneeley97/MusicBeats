@@ -7,7 +7,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
   func application(_ application: UIApplication,
                    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
     FirebaseApp.configure()
-
+      print(URL.documentsDirectory)
     return true
   }
 }
@@ -32,9 +32,11 @@ struct MusicBeatsApp: App {
             
             if authService.user == nil {
                 FirebaseLoginView()
+                    .preferredColorScheme(.dark)
             }
             else {
                 FirebaseHomeView()
+                    .preferredColorScheme(.dark)
             }
         }
         .environmentObject(authService)

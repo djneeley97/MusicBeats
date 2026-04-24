@@ -14,7 +14,7 @@ struct FirebaseSignupView: View {
  
             ZStack {
  
-                Backgrounds.gradient1.ignoresSafeArea()
+                //Backgrounds.gradient1.ignoresSafeArea()
  
                 VStack {
  
@@ -22,6 +22,7 @@ struct FirebaseSignupView: View {
                     VStack {
                         Image(systemName: "person.circle.fill")
                             .resizable()
+                            .foregroundStyle(.gray)
                             .frame(width: 60, height: 60)
  
  
@@ -51,7 +52,7 @@ struct FirebaseSignupView: View {
                                 .textFieldStyle(.plain)
                                 .keyboardType(.emailAddress)
                                 .padding()
-                                .background(.white.opacity(0.8))
+                                .background(.gray.opacity(0.8))
                                 .cornerRadius(10)
  
                         }
@@ -67,7 +68,7 @@ struct FirebaseSignupView: View {
                                 .textFieldStyle(.plain)
                                 .textInputAutocapitalization(.never)
                                 .padding()
-                                .background(.white.opacity(0.8))
+                                .background(.gray.opacity(0.8))
                                 .cornerRadius(10)
  
                         }
@@ -81,7 +82,7 @@ struct FirebaseSignupView: View {
                             .foregroundStyle(.white)
                             .frame(maxWidth:.infinity)
                             .padding()
-                            .background(Color(hex:"#FE7743"))
+                            .background(Color.purple)
                             .cornerRadius(10)
                             .padding(.horizontal, 80)
                     }
@@ -109,6 +110,7 @@ struct FirebaseSignupView: View {
  
 #Preview {
     FirebaseSignupView()
+        .preferredColorScheme(.dark)
 }
  
  

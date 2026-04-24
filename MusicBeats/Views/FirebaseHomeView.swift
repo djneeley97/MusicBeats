@@ -9,27 +9,8 @@ struct FirebaseHomeView: View {
         NavigationStack {
             
             ZStack {
-                
-                Backgrounds.gradient3.ignoresSafeArea()
-                
-                VStack {
-                    
-                    Text("MusicBeats")
-                        .font(.largeTitle)
-                    
-                }
-                
-                
-            }
-            .toolbar {
-                ToolbarItem {
-                    Button("Logout", systemImage: "rectangle.portrait.and arrow.right"){
-                        do {
-                            try authService.signOut()
-                        } catch {
-                            print("error signing out: \(error.localizedDescription)")
-                        }
-                    }
+                Group {
+                    SearchView()
                 }
             }
         }
@@ -38,4 +19,5 @@ struct FirebaseHomeView: View {
 
 #Preview {
     FirebaseHomeView()
+        .preferredColorScheme(.dark)
 }

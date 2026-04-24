@@ -3,7 +3,7 @@ import SwiftUI
 struct SearchView: View {
 
     @State private var searchText: String = ""
-    @State private var selectedTab: String = ""
+    @State private var selectedTab: String = "home"
     
     let trending = ["Hip Hop", "R&B", "Drill", "Trap", "Lo-fi", "Afrobeats"]
     
@@ -119,73 +119,7 @@ struct BeatCard: View {
     }
 }
 
-//struct CustomTabBar: View {
-//    @Binding var selectedTab: String
-//    
-//    var body: some View {
-//        ZStack {
-//            
-//            HStack {
-//                TabBarButton(icon: "house", title: "Home", selectedTab: $selectedTab)
-//                
-//                Spacer().frame(width: 30)
-//                
-//                TabBarButton(icon: "magnifyingglass", title: "Search", selectedTab: $selectedTab)
-//                
-//                Spacer().frame(width: 100)
-//                
-//                TabBarButton(icon: "heart", title: "Favorites", selectedTab: $selectedTab)
-//                
-//                Spacer().frame(width: 20)
-//                
-//                TabBarButton(icon: "person", title: "Profile", selectedTab: $selectedTab)
-//                
-//            }
-//            .padding(.horizontal)
-//            .padding(.top, 5)
-//            .padding(.bottom, 5)
-//            .background(Color.black)
-//            
-//            // Floating Button
-//            Button(action: {
-//                print("Upload tapped")
-//            }) {
-//                ZStack {
-//                    Circle()
-//                        .fill(Color.purple)
-//                        .frame(width: 70, height: 70)
-//                        
-//                    
-//                    Image(systemName: "plus")
-//                        .font(.title)
-//                        .foregroundColor(.white)
-//                }
-//            }
-//        }
-//    }
-//}
-//struct TabBarButton: View {
-//    let icon: String
-//    let title: String
-//    @Binding var selectedTab: String
-//    
-//    var body: some View {
-//        Button(action: {
-//            withAnimation {
-//                selectedTab = title.lowercased()
-//            }
-//        }) {
-//            VStack(spacing: 4) {
-//                Image(systemName: icon)
-//                    .font(.system(size: 18))
-//                
-//                Text(title)
-//                    .font(.caption)
-//            }
-//            .foregroundColor(selectedTab == title.lowercased() ? .purple : .gray)
-//        }
-//    }
-//}
+
 #Preview {
     SearchView()
 }

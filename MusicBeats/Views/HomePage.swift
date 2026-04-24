@@ -37,7 +37,7 @@ struct HomePage: View {
             NavigationView {
                 ZStack(alignment: .bottom) {
                     ScrollView {
-                        VStack(alignment: .leading, spacing: 24) {
+                        VStack(alignment: .leading, spacing: 5) {
                             SectionView(title: "Trending in Hip-Hop", items: hipHop)
                             SectionView(title: "Trending in Trap", items: trap)
                             SectionView(title: "Trending in R&B", items: rnb)
@@ -50,7 +50,7 @@ struct HomePage: View {
                     }
                     .navigationTitle("Welcome to Music Beats")
                     .navigationBarTitleDisplayMode(.inline)
-                    .background(Color.black.ignoresSafeArea())
+                    //.background(Color.black.ignoresSafeArea())
                 }
             }
         }

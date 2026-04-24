@@ -95,7 +95,8 @@ struct UploadView: View {
                         .bold()
                         .padding()
                         .frame(maxWidth: .infinity)
-                        .background(Color.red.opacity(0.7))
+                        .background(audioURL == nil ? Color.red.opacity(0.7) : Color.green.opacity(0.7))
+                        .background(audioURL == nil ? Color.red.opacity(0.7) : Color.green.opacity(0.7))
                         .foregroundColor(.white)
                         .cornerRadius(10)
                     }
